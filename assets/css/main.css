@@ -154,12 +154,16 @@ html:not(.gl) .panel--hero { padding-top: 130px; }
 .btn--accent { background: var(--accent); color: #0c0d10; font-weight: 600; }
 .work > h2 { padding: calc(var(--u) * 7) var(--pad) calc(var(--u) * 3.6); font-size: clamp(40px, calc(var(--u) * 6.4), 124px); }
 .scene, .services, .contact, .site-footer { border-radius: var(--round) var(--round) 0 0; }
-.scene { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 27vw, 480px); align-items: center; gap: 0 2vw; height: 100vh; height: 100svh; padding-right: var(--pad); background: var(--light); box-shadow: 0 -6px 36px rgb(12 13 16 / .1); overflow: clip; }
-.scene:nth-of-type(even) { grid-template-columns: clamp(290px, 27vw, 480px) minmax(0, 1fr); padding: 0 0 0 var(--pad); background: var(--mid); }
+.scene { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 27vw, 480px); align-items: center; gap: clamp(26px, 4vw, 84px); height: 100vh; height: 100svh; padding-right: var(--pad); background: #fff; box-shadow: 0 -6px 36px rgb(12 13 16 / .1); overflow: clip; }
+.scene:nth-of-type(even) { grid-template-columns: clamp(290px, 27vw, 480px) minmax(0, 1fr); padding: 0 0 0 var(--pad); }
 .scene:nth-of-type(even) .scene__text { order: -1; }
-.scene__shot { width: min(100%, 134vh); width: min(100%, 134svh); margin: 0 auto; }
-.scene__shot > div { position: relative; will-change: transform; }
-.scene__shot img { width: 100%; }
+/* fotka vyplní celou stranu panelu; vnitřní obdélník drží poměr 5 : 4, aby živý displej seděl na telefonu */
+.scene__shot { --x: .5; position: relative; margin: 0; align-self: stretch; overflow: hidden; container-type: size; background: #cfc8bd; }
+.scene__shot > div { --w: calc(max(100cqw, 125cqh) * 1.07); position: absolute; left: calc((100cqw - var(--w)) * var(--x)); top: calc((100cqh - var(--w) * .8) * .5); width: var(--w); aspect-ratio: 5 / 4; will-change: transform; }
+.scene__shot img { width: 100%; height: 100%; max-width: none; }
+.scene--lions .scene__shot { --x: .38; }
+.scene--camp .scene__shot { --x: .4; }
+.scene--meandrie .scene__shot { --x: .52; }
 .live { position: absolute; top: 0; left: 0; overflow: hidden; transform-origin: 0 0; background: #fff; }
 .live[hidden] { display: none; }
 .scene__shot .live img { width: 100%; max-width: none; height: auto; animation: browse 26s cubic-bezier(.45, 0, .55, 1) infinite alternate paused; }
@@ -176,8 +180,8 @@ html:not(.gl) .panel--hero { padding-top: 130px; }
 /* ---------- co postavíme ---------- */
 .services { position: relative; margin-top: calc(var(--round) * -1); padding: calc(var(--u) * 6.4) var(--pad) calc(var(--u) * 6.4 + var(--round)); background: var(--light); }
 .services ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 1.2); margin-top: calc(var(--u) * 3); }
-.services li { padding: 0 calc(var(--u) * 1.8) calc(var(--u) * 2); border-radius: calc(var(--u) * 1.8); background: #e2e5e9; overflow: clip; }
-.services li img { width: 100%; max-width: 300px; margin: 0 auto -4%; transition: transform .8s var(--out); }
+.services li { overflow: clip; }
+.services li img { width: 100%; height: auto; margin-bottom: calc(var(--u) * 1.6); border-radius: calc(var(--u) * 1.2); }
 .services h3 { font-size: clamp(25px, calc(var(--u) * 2.5), 46px); font-weight: 500; line-height: 1; letter-spacing: -.04em; }
 .services p { margin-top: .7em; color: var(--dim); text-wrap: pretty; }
 
@@ -195,10 +199,8 @@ html:not(.gl) .panel--hero { padding-top: 130px; }
 .tiles legend, .field label { margin-bottom: 8px; padding: 0; font-weight: 600; }
 .tiles label { position: relative; cursor: pointer; }
 .tiles input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.tiles label > span { display: block; padding: 0 8px calc(var(--u) * .9); border-radius: 18px; background: #eceef0; font-weight: 600; text-align: center; overflow: hidden; transition: background-color .3s, box-shadow .3s; }
-.tiles img { width: min(100%, calc(var(--u) * 10)); margin: -6% auto -7%; transition: transform .6s var(--out); }
+.tiles label > span { display: block; padding: 17px 8px; border-radius: 14px; background: #eceef0; font-weight: 600; text-align: center; overflow: hidden; transition: background-color .3s, box-shadow .3s; }
 .tiles input:checked + span { background: #ffe3d8; box-shadow: inset 0 0 0 3px var(--accent); }
-.tiles input:checked + span img { transform: scale(1.08) translateY(-2%); }
 .tiles input:focus-visible + span { outline: 3px solid #0c0d10; outline-offset: 3px; }
 .field { display: flex; flex-direction: column; min-width: 0; }
 .field--wide { grid-column: 1 / -1; }
@@ -236,8 +238,6 @@ html:not(.gl) .panel--hero { padding-top: 130px; }
   .btn--accent:hover, .form .btn:hover { background: #0c0d10; color: #fff; }
   .site-nav a:hover { text-decoration: underline; text-underline-offset: 7px; }
   .rail a:hover::after { transform: none; }
-  .services li:hover img { transform: translateY(-3%) scale(1.04); }
-  .tiles label:hover img { transform: scale(1.06) translateY(-2%); }
   .site-footer a:hover { color: #0c0d10; background-size: 100% 2px; }
 }
 
@@ -264,7 +264,7 @@ html:not(.gl) .panel--hero { padding-top: 130px; }
   .work > h2 { padding: 64px var(--pad) 26px; font-size: clamp(38px, 10vw, 72px); }
   .scene, .scene:nth-of-type(even) { position: relative; display: block; height: auto; margin: 0 10px 10px; padding: 0 0 26px; border-radius: 26px; box-shadow: none; }
   .scene__text { padding: 0 clamp(18px, 4vw, 40px); }
-  .scene__shot { width: 116%; margin: 0 -8% -10px; }
+  .scene__shot { aspect-ratio: 1; max-height: 74vh; width: 100%; margin-bottom: 26px; }
   .scene h3, .scene--turnaje h3 { font-size: clamp(32px, 8.6vw, 60px); }
   .services, .contact { padding-top: 56px; padding-bottom: calc(56px + var(--round)); }
   .services { margin-top: 24px; }
@@ -280,30 +280,25 @@ html:not(.gl) .panel--hero { padding-top: 130px; }
   .scene__text .btn { padding-inline: 18px; font-size: 16px; }
 }
 @media (max-width: 700px) {
-  /* scéna je na mobilu větší než displej, okraje jen doplňují rekvizity */
-  .scene__shot { width: 150%; margin: 0 -25% -14px; }
-  .scene--proball .scene__shot, .scene--lions .scene__shot { margin-left: -29%; }
-  .scene--camp .scene__shot, .scene--meandrie .scene__shot { margin-left: -36%; }
-  .scene--cluborg .scene__shot { width: 166%; margin: 0 -33% -10px; }
   .scene__text .btn { width: 100%; justify-content: center; }
   .services ul { gap: 10px; margin-top: 26px; }
   .services, .contact { padding-inline: 10px; }
   .services h2, .contact__intro { padding-inline: calc(var(--pad) - 10px); }
-  .services li { padding: 0 14px 18px; border-radius: 20px; }
+  .services li { padding-bottom: 12px; }
+  .services h3, .services p { padding-inline: 6px; }
   .contact { gap: 34px; }
   .contact__intro ol { gap: 18px; margin-top: 30px; }
   .form { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .tiles img { width: 100%; max-width: 130px; }
-  .tiles label > span { padding-bottom: 12px; }
   .field textarea { min-height: 130px; }
 }
-@media (max-width: 380px) { .services ul { grid-template-columns: minmax(0, 1fr); } .services li img { max-width: 220px; } }
+@media (max-width: 380px) { .services ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-aspect-ratio: 95/100) and (max-height: 760px) {
   .gl .panel__text > :nth-child(3) { display: none; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
-  .scene, .scene:nth-of-type(even) { position: relative; height: auto; min-height: 100vh; padding-block: 24px; margin-bottom: calc(var(--round) * -1); padding-bottom: calc(24px + var(--round)); }
+  .scene, .scene:nth-of-type(even) { position: relative; height: auto; min-height: 100vh; margin-bottom: calc(var(--round) * -1); }
+  .scene__text { padding-block: 24px calc(24px + var(--round)); }
   .work { padding-bottom: var(--round); }
   .contact { align-items: start; }
   .site-header { padding: 10px var(--pad); }

@@ -158,7 +158,7 @@ function initDrift() {
       if (over === 1) continue;
       const r = s.el.getBoundingClientRect();
       const t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
-      s.box.style.transform = `translate3d(0, ${(t * 34 - over * 70).toFixed(1)}px, 0) scale(${(1 - Math.max(0, t) * 0.09 - over * 0.05).toFixed(4)})`;
+      s.box.style.transform = `translate3d(0, ${(t * -3).toFixed(2)}%, 0) scale(${(1 + over * 0.05).toFixed(4)})`;
     }
   };
   const io = new IntersectionObserver((list) => {

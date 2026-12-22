@@ -1,6 +1,6 @@
 <?php
 /**
- * Utopia Corp. – příjem zpráv z kontaktního formuláře.
+ * Utopia Realization – příjem zpráv z kontaktního formuláře.
  *
  * Každá zpráva se uloží do storage/zpravy.jsonl (jeden JSON na řádek).
  * Když vyplníte RECIPIENT, přijde zpráva navíc e-mailem.
@@ -127,7 +127,7 @@ if (RECIPIENT !== '' && function_exists('mail')) {
         . 'S čím pomůžeme: ' . ($services ? implode(', ', $services) : '–') . "\n\n"
         . $message . "\n";
     $headers = implode("\r\n", [
-        'From: Utopia Corp. <' . $from . '>',
+        'From: Utopia Realization <' . $from . '>',
         'Reply-To: ' . $email,
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',

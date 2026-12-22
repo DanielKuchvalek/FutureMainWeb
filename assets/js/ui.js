@@ -1,12 +1,21 @@
-// Hlavička, mobilní menu, videa ke spuštění a kontaktní formulář.
+// Hlavička, mobilní menu a kontaktní formulář.
 
 export function initUI() {
   const root = document.documentElement;
 
   // ---------- hlavička ----------
-  // Nahoře průhledná, po odrolování tmavé sklo.
+  // Při rolování dolů uhne, při rolování nahoru se vrátí s podkladem.
   const header = document.querySelector('[data-header]');
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY;
+    const top = y < 40;
+    header.classList.toggle('is-solid', !top && (y < lastY || header.classList.contains('is-solid')));
+    if (Math.abs(y - lastY) > 4 || top) {
+      header.classList.toggle('is-hidden', !top && y > lastY);
+      lastY = y;
+    }
+  };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -17,6 +26,8 @@ export function initUI() {
     root.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
+    toggle.textContent = open ? 'Zavřít' : 'Menu';
+    root.dispatchEvent(new CustomEvent('menu', { detail: open }));
     if (open) nav.querySelector('a')?.focus();
   };
   toggle.addEventListener('click', () => setMenu(!root.classList.contains('nav-open')));
@@ -31,33 +42,6 @@ export function initUI() {
   });
   matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
     if (e.matches) setMenu(false);
-  });
-
-  // ---------- videa ke spuštění ----------
-  const videoDialog = document.querySelector('[data-video-dialog]');
-  const video = videoDialog.querySelector('video');
-  let opener = null;
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-video]');
-    if (!btn) return;
-    opener = btn;
-    video.poster = btn.dataset.poster || '';
-    video.src = btn.dataset.video;
-    videoDialog.classList.toggle('is-portrait', btn.dataset.ratio === '9 / 16');
-    videoDialog.setAttribute('aria-label', btn.dataset.title || 'Video');
-    videoDialog.showModal();
-    video.play().catch(() => {});
-  });
-  const closeVideo = () => videoDialog.close();
-  videoDialog.querySelector('[data-video-close]').addEventListener('click', closeVideo);
-  videoDialog.addEventListener('click', (e) => {
-    if (e.target === videoDialog) closeVideo();
-  });
-  videoDialog.addEventListener('close', () => {
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
-    opener?.focus();
   });
 
   // ---------- kontaktní formulář ----------

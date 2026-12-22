@@ -1,20 +1,27 @@
-# Utopia Corp. – prezentační web
+# Utopia Realization – firemní web
 
-Jednostránkový web pro návrh a vývoj webů, e-shopů a aplikací. Představuje služby, postup spolupráce a hotové projekty (proball.cz, Lynqo, LIONS Handball, handballturnaje.cz, Handball Camp, Meandrie).
+Jednostránkový web firmy Utopia Realization s.r.o. (weby, e-shopy a aplikace). Ukazuje proball.cz, handballturnaje.cz, LIONS Handball, Handball Camp, Meandrie a ClubOrg.
 
 ## Co web umí
-- **Animovaný úvod v Canvasu** – pixely se rozletí a poskládají nápis UTOPIA, myš je odhání
-- **Animace při rolování** – postupné odkrývání bloků a obrázků, plovoucí pixely
-- **Vlastní kurzor** a interaktivní prvky
-- **Přístupnost** – respektuje `prefers-reduced-motion` (omezí animace)
-- **Kontaktní formulář v PHP** – validace, limit odeslání z jedné IP, ukládání zpráv mimo veřejnou část webu, volitelně odeslání e-mailem
-- Vlastní písma na serveru, bez externích knihoven
+- **Úvod s logem** – dlaždice s vyříznutým U se promění v R, uvnitř běží mozaika naší práce; při rolování se do loga vletí (Canvas 2D)
+- **Každý projekt má vlastní ukázku** – míče, které se dají házet, funkční filtr turnajů, výsledková tabule, řeka kreslená rolováním, telefony s aplikací ClubOrg
+- **Postup** – jeden web vzniká před očima od zadání přes skicu po spuštění
+- **Přístupnost** – při `prefers-reduced-motion` je stránka statická a úplná, videa jdou zastavit
+- **Kontaktní formulář v PHP** – validace, limit z jedné IP, ukládání do `storage/`, volitelně e-mail
 
-## Technologie
-- HTML5, CSS3
-- Vanilla JavaScript (ES moduly, Canvas API, IntersectionObserver)
-- PHP (kontaktní formulář)
-- Apache (`.htaccess`)
+## Struktura
+- `index.html`, `assets/css/main.css`
+- `assets/js/mark.js` – tvar loga (U → R), používá ho úvod i hlavička
+- `assets/js/hero.js`, `balls.js`, `demos.js`, `scenes.js`, `stretch.js` – jednotlivé scény
+- `assets/js/scroll.js` – společná smyčka pro animace řízené rolováním
+- `assets/js/vendor/lenis.js` – plynulé rolování (MIT)
+- `assets/img/logo.svg` – logo
+
+Bez sestavování. Lokálně: `php -S localhost:8000`
+
+## Před spuštěním
+- v `kontakt.php` vyplnit `RECIPIENT` (jinak se zprávy jen ukládají do `storage/zpravy.jsonl`)
+- do patičky v `index.html` doplnit IČO, sídlo a zápis v obchodním rejstříku
 
 ---
 Autor: Daniel Kuchválek

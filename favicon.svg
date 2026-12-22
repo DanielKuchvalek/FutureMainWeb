@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 104">
   <style>
-    .bg { fill: #0f1834; }
-    .u { stroke: #fff; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #fff; }
-      .u { stroke: #0f1834; }
-    }
+    path { fill: #0e2230 }
+    @media (prefers-color-scheme: dark) { path { fill: #bfe0f5 } }
   </style>
-  <rect class="bg" width="32" height="32" rx="9"/>
-  <path class="u" d="M10.5 8.5v8.5a5.5 5.5 0 0 0 11 0V8.5" fill="none" stroke-width="4" stroke-linecap="round"/>
+  <mask id="u"><rect width="100" height="100" fill="#fff"/><path d="M34 21V35a15 15 0 0 0 30 0V21" style="fill:none" stroke="#000" stroke-width="13" stroke-linecap="round"/></mask>
+  <path d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" mask="url(#u)"/>
 </svg>

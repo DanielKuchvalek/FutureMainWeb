@@ -149,7 +149,7 @@ function initDrift() {
   const move = () => {
     if (still) return;
     const f = rise.getBoundingClientRect();
-    if (f.top < innerHeight) rise.firstElementChild.style.transform = `translate3d(0, ${(Math.max(0, Math.min(1, (f.bottom - innerHeight) / f.height)) * 16).toFixed(2)}%, 0)`;
+    if (f.top < innerHeight) rise.firstElementChild.style.transform = `translate3d(0, ${(((innerHeight - f.top) / (innerHeight + f.height) - 0.5) * -9).toFixed(2)}%, 0)`;
     for (const s of shots) {
       if (!s.on) continue;
       // kolik panelu už zakryl následující projekt

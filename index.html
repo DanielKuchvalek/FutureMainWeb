@@ -10,13 +10,13 @@
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:title" content="Utopia Realization – weby, e-shopy a aplikace">
   <meta property="og:description" content="Navrhujeme a vyvíjíme weby, e-shopy a aplikace.">
-  <meta property="og:image" content="assets/img/og.jpg?v=11">
+  <meta property="og:image" content="assets/img/og.jpg?v=12">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="assets/js/vendor/three.js">
-  <link rel="stylesheet" href="assets/css/main.css?v=21">
+  <link rel="stylesheet" href="assets/css/main.css?v=22">
   <script>
     // 3D scéna jen tam, kde běží WebGL a návštěvník nemá v systému vypnutý pohyb.
     (function (r) {
@@ -27,7 +27,7 @@
       } catch (e) {}
     })(document.documentElement);
   </script>
-  <script type="module" src="assets/js/main.js?v=21"></script>
+  <script type="module" src="assets/js/main.js?v=22"></script>
 </head>
 <body>
   <a class="skip-link" href="#prace">Přeskočit úvod</a>
@@ -260,10 +260,21 @@
     </section>
   </main>
 
-  <footer class="site-footer" data-tone="accent">
-    <div class="site-footer__top">
+  <footer class="site-footer" data-tone="day">
+    <div class="site-footer__photo" data-rise>
+      <picture>
+        <source media="(max-width: 700px), (max-aspect-ratio: 95/100)" srcset="assets/img/sceny/cedule-mobil.webp" width="1300" height="1300">
+        <img src="assets/img/sceny/cedule.webp" alt="Kovové logo a nápis Utopia Realization na betonové zdi v odpoledním slunci" width="2600" height="1150" loading="lazy" decoding="async">
+      </picture>
+    </div>
+    <div class="site-footer__info">
+      <div class="site-footer__firm">
+        <h2>Utopia Realization s.r.o.</h2>
+        <p>Navrhujeme a&nbsp;vyvíjíme weby, <span class="nw">e-shopy</span>, aplikace a&nbsp;portály.</p>
+        <!-- DOPLNIT: IČO, sídlo a zápis v obchodním rejstříku (povinné údaje na webu s.r.o.) a kontaktní e-mail -->
+      </div>
       <nav class="site-footer__work" aria-label="Naše projekty">
-        <h2>Naše projekty</h2>
+        <h2>Projekty</h2>
         <ul>
         <li><a href="https://www.proball.cz/" target="_blank" rel="noopener">proball.cz<span class="sr-only"> (nová karta)</span></a></li>
         <li><a href="https://handballturnaje.cz/" target="_blank" rel="noopener">handballturnaje.cz<span class="sr-only"> (nová karta)</span></a></li>
@@ -273,7 +284,7 @@
         <li><a href="https://cluborg.cz/" target="_blank" rel="noopener">cluborg.cz<span class="sr-only"> (nová karta)</span></a></li>
         </ul>
       </nav>
-      <nav class="site-footer__page" aria-label="Na stránce">
+      <nav aria-label="Na stránce">
         <h2>Na stránce</h2>
         <ul>
           <li><a href="#prace">Práce</a></li>
@@ -281,16 +292,11 @@
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
       </nav>
-      <a class="btn" href="#top" data-go="0">Zpátky nahoru</a>
     </div>
-    <div class="site-footer__scene" data-rise>
-      <picture>
-        <source media="(max-width: 700px), (max-aspect-ratio: 95/100)" srcset="assets/img/sceny/finale-mobil.webp" width="1300" height="1150">
-        <img src="assets/img/sceny/finale.webp" alt="Utopia Realization: název firmy z velkých písmen na oranžovém pódiu, kolem chromové logo, pohár, míče, oblázky a telefony s našimi weby" width="2600" height="1060" loading="lazy" decoding="async">
-      </picture>
+    <div class="site-footer__end">
+      <p>© <span data-year>2026</span> Utopia Realization s.r.o.</p>
+      <a href="#top" data-go="0">Zpátky nahoru</a>
     </div>
-    <!-- DOPLNIT: IČO, sídlo a zápis v obchodním rejstříku (povinné údaje na webu s.r.o.) a kontaktní e-mail -->
-    <p class="site-footer__end">Utopia Realization s.r.o. © <span data-year>2026</span></p>
   </footer>
 </body>
 </html>

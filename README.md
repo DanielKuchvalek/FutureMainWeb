@@ -7,7 +7,7 @@ Jednostránkový web firmy Utopia Realization s.r.o. (weby, e-shopy a aplikace).
 - **Rolování nedrží** – úvod je jen o půl obrazovky delší, pak stránka normálně pokračuje
 - **Projekty zblízka** – každý má panel přesně na výšku okna a další přes něj přijede; fotorealistická scéna podle tématu, na displejích telefonů se obsah opravdu posouvá. Na mobilu a na výšku jsou to karty pod sebou
 - **Kontakt** – výběr služby na dlaždicích, čtyři kroky spolupráce, obyčejný čitelný formulář
-- **Patička** – název firmy ze 3D písmen na oranžovém pódiu s rekvizitami z projektů; mobil má vlastní záběr (`finale-mobil.webp`)
+- **Patička** – fotorealistický snímek kovové cedule na betonové zdi (`cedule.webp`, pro mobil `cedule-mobil.webp`) a pod ním věcné údaje a odkazy
 - **Velikosti** – vše se řídí proměnnou `--u` v `main.css`, která hlídá šířku i výšku okna
 - **Bez 3D to funguje taky** – při `prefers-reduced-motion` nebo bez WebGL jsou projekty pod sebou jako obyčejná stránka
 - **Formulář v PHP** – validace, limit z jedné IP, ukládání do `storage/`, volitelně e-mail

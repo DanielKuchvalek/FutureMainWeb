@@ -20,12 +20,15 @@ export async function initShow() {
   let scene;
   try {
     const { createScene } = await import('./scene.js');
+    window.intro?.step(0.8);
     scene = await createScene(canvas, panels.slice(1).map((p) => p.dataset.panel));
   } catch (err) {
     console.warn('3D scéna se nespustila, zůstává jednoduchá verze.', err);
+    window.intro?.skip?.();
     root.classList.remove('gl', 'dark');
     return;
   }
+  await window.intro?.open();
   root.classList.add('is-ready');
 
   // ---------- stav: 0 = logo, 1…n = projekt ----------
@@ -126,7 +129,7 @@ export async function initShow() {
 // Scény projektů: jemné přiblížení při rolování a živý obsah na displejích telefonů.
 function initDrift() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const shots = [...document.querySelectorAll('[data-shot]')].map((el) => ({ el, box: el.firstElementChild, live: el.querySelector('[data-live]'), next: el.closest('.scene').nextElementSibling, on: false }));
+  const shots = [...document.querySelectorAll('[data-shot]')].map((el) => ({ el, box: el.firstElementChild, live: el.querySelector('[data-live]'), scene: el.closest('.scene'), next: el.closest('.scene').nextElementSibling, on: false }));
   const rise = document.querySelector('[data-rise]');
 
   // displej: obdélník ve velikosti telefonu na snímku se perspektivně napne přesně do čtyř rohů na snímku
@@ -155,10 +158,14 @@ function initDrift() {
       // kolik panelu už zakryl následující projekt
       const over = s.next && getComputedStyle(s.next).position === 'sticky' ? Math.max(0, Math.min(1, 1 - s.next.getBoundingClientRect().top / innerHeight)) : 0;
       s.live?.classList.toggle('is-live', over < 0.95);
-      if (over === 1) continue;
+      if (over === 1) { s.scene.style.setProperty('--over', 1); continue; }
       const r = s.el.getBoundingClientRect();
       const t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
-      s.box.style.transform = `translate3d(0, ${(t * -3).toFixed(2)}%, 0) scale(${(1 + over * 0.05).toFixed(4)})`;
+      // fotka se při příjezdu rozevře do celé plochy, odjíždějící panel potemní pod dalším
+      const near = Math.max(0, t);
+      s.el.style.clipPath = near > 0.002 ? `inset(${(near * 16).toFixed(2)}% ${(near * 13).toFixed(2)}% round ${(near * 60).toFixed(0)}px)` : '';
+      s.scene.style.setProperty('--over', over.toFixed(3));
+      s.box.style.transform = `translate3d(0, ${(t * -3).toFixed(2)}%, 0) scale(${(1 + near * 0.16 + over * 0.06).toFixed(4)})`;
     }
   };
   const io = new IntersectionObserver((list) => {

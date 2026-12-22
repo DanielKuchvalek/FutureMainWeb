@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="assets/js/vendor/three.js">
-  <link rel="stylesheet" href="assets/css/main.css?v=23">
+  <link rel="stylesheet" href="assets/css/main.css?v=24">
   <script>
     // 3D scéna jen tam, kde běží WebGL a návštěvník nemá v systému vypnutý pohyb.
     (function (r) {
@@ -27,9 +27,11 @@
       } catch (e) {}
     })(document.documentElement);
   </script>
-  <script type="module" src="assets/js/main.js?v=23"></script>
+  <script type="module" src="assets/js/main.js?v=24"></script>
 </head>
 <body>
+  <div class="intro" data-intro aria-hidden="true"><canvas></canvas></div>
+  <script src="assets/js/intro.js?v=24"></script>
   <a class="skip-link" href="#prace">Přeskočit úvod</a>
 
     <header class="site-header" data-header>
@@ -262,10 +264,17 @@
 
   <footer class="site-footer" data-tone="day">
     <div class="site-footer__photo" data-rise>
+     <div>
       <picture>
         <source media="(max-width: 700px), (max-aspect-ratio: 95/100)" srcset="assets/img/sceny/cedule-mobil.webp" width="1300" height="1300">
         <img src="assets/img/sceny/cedule.webp" alt="Kovové logo a nápis Utopia Realization na betonové zdi v odpoledním slunci" width="2600" height="1150" loading="lazy" decoding="async">
       </picture>
+      <div class="site-footer__glint"></div>
+      <picture class="site-footer__shade">
+        <source media="(max-width: 700px), (max-aspect-ratio: 95/100)" srcset="assets/img/sceny/cedule-stin-mobil.webp" width="650" height="650">
+        <img src="assets/img/sceny/cedule-stin.webp" alt="" width="1300" height="575" loading="lazy" decoding="async">
+      </picture>
+     </div>
     </div>
     <div class="site-footer__info">
       <div class="site-footer__firm">

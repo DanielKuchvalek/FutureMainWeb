@@ -267,7 +267,7 @@ html:not(.gl) .panel--hero { padding-top: 130px; }
 
 /* stín stromu na zdi se hýbe ve větru, odlesk přejíždí jen po kovu */
 .site-footer__shade { mix-blend-mode: multiply; transform-origin: 100% 0; }
-.site-footer__glint { --gx: 50%; opacity: 0; background: linear-gradient(100deg, transparent 40%, rgb(255 244 228 / .75) 50%, transparent 60%) calc(150% - var(--gx) * 2) 0 / 200% 100% no-repeat; -webkit-mask: url(../img/sceny/cedule-kov.webp) center / cover no-repeat; mask: url(../img/sceny/cedule-kov.webp) center / cover no-repeat; transition: opacity .5s; }
+.site-footer__glint { --gx: 50%; opacity: 0; background: linear-gradient(100deg, transparent 43%, rgb(255 240 220 / .42) 50%, transparent 57%) calc(150% - var(--gx) * 2) 0 / 200% 100% no-repeat; -webkit-mask: url(../img/sceny/cedule-kov.webp) center / cover no-repeat; mask: url(../img/sceny/cedule-kov.webp) center / cover no-repeat; transition: opacity .5s; }
 .is-lit .site-footer__glint { opacity: 1; }
 .fx .site-footer__shade { animation: vitr 7s ease-in-out infinite alternate; }
 @keyframes vitr { 0% { transform: rotate(-.5deg) translate(-.25%, 0); } 35% { transform: rotate(.35deg) translate(.2%, .4%); } 60% { transform: rotate(-.1deg) translate(0, .1%); } 100% { transform: rotate(.75deg) translate(.45%, .7%); } }

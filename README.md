@@ -3,10 +3,15 @@
 Jednostránkový web firmy Utopia Realization s.r.o. (weby, e-shopy a aplikace). Ukazuje proball.cz, handballturnaje.cz, LIONS Handball, Handball Camp, Meandrie a ClubOrg.
 
 ## Co web umí
-- **3D scéna v reálném čase** – logo z leštěného kovu přistane na víku notebooku, rozsvítí se studio a notebook se otevře s prvním projektem; mezi projekty se zavře, otočí a otevře s dalším
-- **Projekty na jeden klik** – lišta dole je vidět hned od začátku, každý projekt má vlastní adresu (`#proball`, `#cluborg`…); jde i rolovat
+- **3D scéna v reálném čase** – logo z leštěného chromu přistane na víku notebooku, ten se otevře s prvním projektem. Projekty se střídají samy (jde zastavit), nebo klikem v liště, šipkami a přejetím prstu
+- **Rolování nedrží** – úvod je jen o půl obrazovky delší, pak stránka normálně pokračuje
+- **Práce** – co je v projektech postavené, na snímcích ze stejného 3D studia
+- **Kontakt** – formulář jako věta, chromové logo ve 3D reaguje na myš a po odeslání se roztočí
+- **Patička** – název firmy z variabilního písma se pod kurzorem roztahuje
 - **Bez 3D to funguje taky** – při `prefers-reduced-motion` nebo bez WebGL jsou projekty pod sebou jako obyčejná stránka
-- **Kontaktní formulář v PHP** – validace, limit z jedné IP, ukládání do `storage/`, volitelně e-mail
+- **Formulář v PHP** – validace, limit z jedné IP, ukládání do `storage/`, volitelně e-mail
+
+Jediná barva navíc je oranžová `#ff4a0a` (`--accent` v CSS a `ACCENT` v `models.js`, odkud se odráží v chromu).
 
 ## Struktura
 - `index.html`, `assets/css/main.css`
@@ -14,8 +19,9 @@ Jednostránkový web firmy Utopia Realization s.r.o. (weby, e-shopy a aplikace).
 - `assets/js/scene.js` – 3D scéna, kompozice a přechody
 - `assets/js/models.js` – světla, notebook a telefon (vymodelované v kódu)
 - `assets/js/logo-shape.js` – předpočítaný 3D tvar loga (ploché logo: `assets/img/logo.svg`)
-- `assets/js/ui.js` – formulář
+- `assets/js/ui.js` – hlavička, formulář a nápis v patičce
 - `assets/js/vendor/three.js` – zmenšený balík knihovny three.js (licence MIT)
+- `assets/img/show/` – hotové snímky do sekce Práce
 - `assets/img/laptop/` (1920×1200) a `assets/img/phone/` (šířka 780) – co běží na obrazovkách; nový projekt = dva obrázky a jeden `<article data-panel>` v `index.html`
 
 Bez sestavování. Lokálně: `php -S localhost:8000`

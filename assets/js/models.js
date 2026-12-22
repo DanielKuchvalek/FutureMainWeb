@@ -3,29 +3,36 @@ import * as T from './vendor/three.js';
 import shape from './logo-shape.js';
 
 // ---------- světlo: malé fotostudio, které se odráží v kovu ----------
-export function studio(renderer, { room, contrast, night = false }) {
+export const ACCENT = '#ff4a0a';
+
+export function studio(renderer, kind) {
   const scene = new T.Scene();
-  const add = (w, h, x, y, z, v) => {
-    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(v, v, v), side: T.DoubleSide }));
+  const tint = (c, v) => new T.Color(c).multiplyScalar(v);
+  const add = (w, h, x, y, z, v, c = '#fff') => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: tint(c, v), side: T.DoubleSide }));
     m.position.set(x, y, z);
     m.lookAt(0, 0, 0);
     scene.add(m);
   };
-  scene.add(new T.Mesh(new T.SphereGeometry(30, 32, 16), new T.MeshBasicMaterial({ color: new T.Color(room, room, room * 1.03), side: T.BackSide })));
-  add(16, 9, 0, 14, 3, 5 * contrast);      // strop
-  add(4, 16, -14, 2, 5, 4 * contrast);     // levý panel
-  add(2.2, 16, 15, 3, 2, 6 * contrast);    // pravý pruh
-  add(12, 3, 2, 5, 15, 1.6 * contrast);    // čelní světlo
-  add(30, 8, 0, -15, 0, room * 0.25);      // podlaha
-  add(6, 14, -7, 0, -14, 0.02);            // tmavé plochy dávají kovu hloubku
-  add(5, 18, 9, 0, 13, 0.015);
-  add(5, 18, -9, -2, 13, 0.02);
-  if (night) {
-    // tenké světelné lišty: ve tmě kreslí obrys kovu
-    add(0.5, 14, -6, 3, 12, 7);
+  const room = { day: 0.55, night: 0.035, accent: 0.75 }[kind];
+  scene.add(new T.Mesh(new T.SphereGeometry(30, 32, 16), new T.MeshBasicMaterial({ color: tint(kind === 'accent' ? ACCENT : '#fff', room), side: T.BackSide })));
+  add(16, 9, 0, 14, 3, 5);                 // strop
+  add(4, 16, -14, 2, 5, 4);                // levý panel
+  add(2.2, 16, 15, 3, 2, 6);               // pravý pruh
+  if (kind !== 'accent') add(12, 3, 2, 5, 15, 1.6); // čelní světlo
+  if (kind === 'day') add(30, 8, 0, -15, 0, 0.14);  // podlaha
+  if (kind !== 'night') {                  // tmavé plochy dávají kovu hloubku
+    add(6, 14, -7, 0, -14, 0.02);
+    add(5, 18, 9, 0, 13, 0.015);
+    add(5, 18, -9, -2, 13, 0.02);
+  }
+  if (kind === 'accent') add(24, 6, 0, -14, 6, 0);
+  if (kind === 'night') {
+    add(0.5, 14, -6, 3, 12, 7);            // tenké lišty kreslí ve tmě obrys
     add(0.35, 14, -4.4, 3, 12.6, 3);
-    add(14, 0.5, 6, -7, 11, 2.4);
-    add(0.6, 12, 11, -2, 9, 3.4);
+    add(9, 16, 13, -5, 9, 2.4, ACCENT);    // barevné světlo zprava zespodu
+    add(20, 7, -3, -13, 7, 1.8, ACCENT);
+    add(14, 0.5, 6, -7, 11, 4, ACCENT);
     add(9, 1.2, 3, 9, -10, 5);
   }
   const pmrem = new T.PMREMGenerator(renderer);

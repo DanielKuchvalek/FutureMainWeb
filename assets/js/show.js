@@ -1,17 +1,22 @@
-// Propojení rolování, textů a 3D scény. Bez WebGL nebo s omezeným pohybem
-// zůstane obyčejná stránka s projekty pod sebou.
+// Úvodní scéna: rolování jen přepne z loga na projekty a pustí stránku dál.
+// Projekty se střídají samy, klikem v liště, šipkami nebo přejetím prstu.
+// Bez WebGL nebo s omezeným pohybem zůstane obyčejná stránka s projekty pod sebou.
 
 export async function initShow() {
   const root = document.documentElement;
-  const show = document.querySelector('[data-show]');
+  initDrift();
   if (!root.classList.contains('gl')) return;
 
-  const panels = [...show.querySelectorAll('[data-panel]')];
-  const tabs = [...show.querySelectorAll('[data-go]')];
-  const rail = show.querySelector('[data-rail]');
+  const show = document.querySelector('[data-show]');
   const pin = show.querySelector('[data-pin]');
+  const panels = [...show.querySelectorAll('[data-panel]')];
+  const rail = show.querySelector('[data-rail]');
+  const tabs = [...rail.querySelectorAll('[data-go]')];
+  const hold = show.querySelector('[data-hold]');
   const canvas = show.querySelector('canvas');
+  const finale = document.querySelector('[data-finale]');
   const theme = document.querySelector('meta[name="theme-color"]');
+  const count = panels.length - 1;
 
   let scene;
   try {
@@ -24,14 +29,13 @@ export async function initShow() {
   }
   root.classList.add('is-ready');
 
-  let state = 0;
-  const last = panels.length - 1;
-  const step = () => (show.offsetHeight - innerHeight) / last;
-  const topOf = (i) => show.offsetTop + step() * i;
-
-  const set = (next) => {
+  // ---------- stav: 0 = logo, 1…n = projekt ----------
+  let state = 0, project = 1;
+  const range = () => show.offsetHeight - pin.offsetHeight;
+  const set = (next, turn = 0) => {
     if (next === state) return;
     state = next;
+    if (state) project = state;
     panels.forEach((p, i) => p.classList.toggle('is-on', i === state));
     tabs.forEach((t) => {
       const on = +t.dataset.go === state;
@@ -44,13 +48,36 @@ export async function initShow() {
     root.classList.toggle('dark', state === 0);
     root.classList.toggle('in-work', state > 0);
     theme.content = state === 0 ? '#08080a' : '#dfe1e4';
-    scene.go(state);
+    scene.go(state, turn);
   };
-  const read = () => set(Math.max(0, Math.min(last, Math.round((scrollY - show.offsetTop) / step()))));
+  const read = () => {
+    set(scrollY - show.offsetTop < range() * 0.3 ? 0 : project);
+    const r = finale.getBoundingClientRect();
+    scene.progress(Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height))));
+  };
   addEventListener('scroll', read, { passive: true });
 
-  // Skok na projekt: stránka se přesune hned, plynulost obstará scéna.
-  const jump = (i) => scrollTo({ top: topOf(i), behavior: 'instant' });
+  // ---------- automatické střídání ----------
+  const auto = (on) => {
+    root.classList.toggle('is-auto', on);
+    hold.setAttribute('aria-pressed', String(!on));
+    hold.setAttribute('aria-label', on ? 'Zastavit střídání projektů' : 'Spustit střídání projektů');
+  };
+  auto(true);
+  const next = (d) => set(((state - 1 + d + count) % count) + 1, d);
+  rail.addEventListener('animationend', () => { if (state) next(1); });
+  hold.addEventListener('click', () => auto(!root.classList.contains('is-auto')));
+  const text = (e) => e.target.closest?.('.panel__text, .rail');
+  pin.addEventListener('pointerover', (e) => root.classList.toggle('is-held', e.pointerType === 'mouse' && !!text(e)));
+  pin.addEventListener('pointerleave', () => root.classList.remove('is-held'));
+  pin.addEventListener('focusin', (e) => root.classList.toggle('is-held', !!text(e)));
+  pin.addEventListener('focusout', () => root.classList.remove('is-held'));
+
+  // ---------- ovládání ----------
+  const jump = (i) => {
+    if (i) { auto(false); project = i; set(i); }
+    scrollTo({ top: i ? show.offsetTop + range() * 0.5 : 0, behavior: i || scrollY < innerHeight * 2 ? 'instant' : 'smooth' });
+  };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-go]');
     if (!a) return;
@@ -58,31 +85,72 @@ export async function initShow() {
     jump(+a.dataset.go);
     history.replaceState(null, '', a.getAttribute('href'));
   });
+  addEventListener('keydown', (e) => {
+    if (!state || !pinned || !/^Arrow(Left|Right)$/.test(e.key) || e.target.closest('input, textarea')) return;
+    auto(false);
+    next(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  let touch = null;
+  pin.addEventListener('touchstart', (e) => { touch = e.target.closest('.rail') || e.touches.length > 1 ? null : e.touches[0]; }, { passive: true });
+  pin.addEventListener('touchend', (e) => {
+    if (!touch || !state) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX, dy = e.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { auto(false); next(dx < 0 ? 1 : -1); }
+    touch = null;
+  }, { passive: true });
   const fromHash = () => {
     const i = panels.findIndex((p) => `#${p.dataset.panel}` === location.hash);
     if (i > 0) jump(i);
   };
   addEventListener('hashchange', fromHash);
-
   if (matchMedia('(pointer: fine)').matches) {
     addEventListener('pointermove', (e) => scene.point((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
   }
-  new ResizeObserver(() => scene.resize()).observe(canvas);
+  document.addEventListener('zprava-odeslana', () => scene.spin());
 
-  let visible = true, prev = 0;
+  // ---------- jedno plátno, dvě místa: úvod a kontakt ----------
+  let pinned = true, ending = false, prev = 0, raf = 0;
   const loop = (now) => {
-    if (!visible) return;
-    scene.frame(Math.min(0.05, (now - prev) / 1000 || 0.016));
+    raf = 0;
+    if (!pinned && !ending) return;
+    scene.frame(Math.min(0.05, Math.max(0, now - prev) / 1000 || 0.016));
     prev = now;
-    requestAnimationFrame(loop);
+    raf = requestAnimationFrame(loop);
   };
-  new IntersectionObserver(([e]) => {
-    const was = visible;
-    visible = e.isIntersecting;
-    if (visible && !was) { prev = performance.now(); requestAnimationFrame(loop); }
-  }).observe(pin);
-  requestAnimationFrame(loop);
+  const place = () => {
+    const host = ending && !pinned ? finale : pin;
+    if (canvas.parentNode !== host) {
+      if (host === pin) pin.prepend(canvas); else host.append(canvas);
+      scene.setFinale(host === finale);
+    }
+    root.classList.toggle('is-out', !pinned);
+    if ((pinned || ending) && !raf) { prev = performance.now(); raf = requestAnimationFrame(loop); }
+  };
+  new IntersectionObserver(([e]) => { pinned = e.isIntersecting; place(); }, { rootMargin: '10% 0px' }).observe(pin);
+  new IntersectionObserver(([e]) => { ending = e.isIntersecting; place(); }, { rootMargin: '10% 0px' }).observe(finale);
+  new ResizeObserver(() => scene.resize()).observe(canvas);
+  place();
 
   fromHash();
   read();
+}
+
+// Lehký posun velkých snímků při rolování.
+function initDrift() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const live = new Set();
+  const images = document.querySelectorAll('[data-drift]');
+  const move = () => {
+    for (const el of live) {
+      const r = el.parentNode.getBoundingClientRect();
+      const t = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      el.style.transform = `translate3d(0, ${(Math.max(-1, Math.min(1, t)) * 46).toFixed(1)}px, 0)`;
+    }
+  };
+  const io = new IntersectionObserver((list) => {
+    for (const e of list) live[e.isIntersecting ? 'add' : 'delete'](e.target);
+    move();
+  }, { rootMargin: '20% 0px' });
+  images.forEach((el) => io.observe(el));
+  addEventListener('scroll', move, { passive: true });
 }

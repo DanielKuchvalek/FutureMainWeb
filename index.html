@@ -4,66 +4,134 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Utopia Realization – weby, e-shopy a aplikace</title>
-  <meta name="description" content="Utopia Realization s.r.o. navrhuje a programuje weby, e-shopy a aplikace. Podívejte se na proball.cz, handballturnaje.cz, LIONS Handball, Handball Camp, Meandrie a ClubOrg.">
-  <meta name="theme-color" content="#fbe9b0">
+  <meta name="description" content="Utopia Realization s.r.o. navrhuje a vyvíjí weby, e-shopy a aplikace. Podívejte se na proball.cz, handballturnaje.cz, LIONS Handball, Handball Camp, Meandrie a ClubOrg.">
+  <meta name="theme-color" content="#08080a">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:title" content="Utopia Realization – weby, e-shopy a aplikace">
-  <meta property="og:description" content="Navrhujeme a programujeme weby, e-shopy a aplikace.">
-  <meta property="og:image" content="assets/img/og.jpg?v=7">
+  <meta property="og:description" content="Navrhujeme a vyvíjíme weby, e-shopy a aplikace.">
+  <meta property="og:image" content="assets/img/og.jpg?v=8">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
-  <link rel="preload" href="assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=11">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="assets/js/vendor/three.js">
+  <link rel="stylesheet" href="assets/css/main.css?v=12">
   <script>
-    // Pohyb jen tomu, kdo ho nemá v systému vypnutý. Úvodní animace loga se přeskočí při příchodu rovnou na projekt.
+    // 3D scéna jen tam, kde běží WebGL a návštěvník nemá v systému vypnutý pohyb.
     (function (r) {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      r.classList.add('motion');
-      if (!location.hash) { r.classList.add('intro'); setTimeout(function () { r.classList.remove('intro'); }, 3500); }
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!document.createElement('canvas').getContext('webgl2')) return;
+        r.classList.add('gl', 'dark');
+      } catch (e) {}
     })(document.documentElement);
   </script>
-  <script type="module" src="assets/js/main.js?v=11"></script>
+  <script type="module" src="assets/js/main.js?v=12"></script>
 </head>
 <body>
-  <a class="skip-link" href="#kontakt">Přeskočit na kontakt</a>
+  <a class="skip-link" href="#sluzby">Přeskočit projekty</a>
 
-  <main id="obsah">
-    <section class="stage" id="top" data-stage>
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="Utopia Realization" data-brand>
-          <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-head"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-head)"/></svg>
-          <span class="brand__name">Utopia<br>Realization</span>
-        </a>
-        <nav class="site-nav" aria-label="Hlavní navigace">
-          <a href="#sluzby">Co děláme</a>
-          <a href="#kontakt">Kontakt</a>
+  <main id="top">
+    <div class="show" data-show>
+      <div class="show__pin" data-pin>
+        <header class="site-header">
+          <a class="brand" href="#top" data-go="0" aria-label="Utopia Realization, na začátek">
+            <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-head"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-head)"/></svg>
+            <span class="brand__name">Utopia<br>Realization</span>
+          </a>
+          <nav class="site-nav" aria-label="Hlavní navigace">
+            <a href="#sluzby">Co děláme</a>
+            <a href="#kontakt">Kontakt</a>
+          </nav>
+        </header>
+        <canvas class="show__canvas" aria-hidden="true"></canvas>
+
+        <section class="panel panel--hero is-on" data-panel="top">
+          <svg class="hero__still" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-hero"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-hero)"/></svg>
+          <h1><span><i>Děláme utopii</i></span> <span><i>skutečnou.</i></span></h1>
+          <p>Navrhujeme a&nbsp;vyvíjíme weby, <span class="nw">e-shopy</span> a&nbsp;aplikace.</p>
+        </section>
+
+        <article class="panel panel--work" data-panel="proball" id="proball">
+          <div class="panel__text">
+            <h2>proball.cz</h2>
+            <p class="panel__lead">Míče pro kluby, školy i&nbsp;partu na hřišti. Fotbal, házená, basketbal, volejbal.</p>
+            <p>Obchod provozujeme sami. Známe tak celou cestu od prvního kliknutí po zabalenou krabici a&nbsp;stejně pak stavíme <span class="nw">e-shopy</span> ostatním.</p>
+            <a class="btn" href="https://www.proball.cz/" target="_blank" rel="noopener">Otevřít proball.cz<span class="sr-only"> (nová karta)</span></a>
+          </div>
+          <img class="panel__still" src="assets/img/laptop/proball.webp" alt="proball.cz na počítači" width="1920" height="1200" loading="lazy" decoding="async">
+          <a class="panel__hit" href="https://www.proball.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="panel panel--work" data-panel="turnaje" id="turnaje">
+          <div class="panel__text">
+            <h2>handballturnaje.cz</h2>
+            <p class="panel__lead">Všechny házenkářské turnaje na jednom místě.</p>
+            <p>Trenér si vyfiltruje kraj a&nbsp;kategorii a&nbsp;jedním klikem napíše pořadateli. Ten přidá akci sám. Přehled novinek chodí každé pondělí <span class="nw">e-mailem</span>.</p>
+            <a class="btn" href="https://handballturnaje.cz/" target="_blank" rel="noopener">Otevřít handballturnaje.cz<span class="sr-only"> (nová karta)</span></a>
+          </div>
+          <img class="panel__still" src="assets/img/laptop/turnaje.webp" alt="handballturnaje.cz na počítači" width="1920" height="1200" loading="lazy" decoding="async">
+          <a class="panel__hit" href="https://handballturnaje.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="panel panel--work" data-panel="lions" id="lions">
+          <div class="panel__text">
+            <h2>LIONS Handball</h2>
+            <p class="panel__lead">Web házenkářského klubu z&nbsp;Hostivice, který se aktualizuje sám.</p>
+            <p>Zápasy, výsledky i&nbsp;živé skóre se načítají automaticky. Trenéři se věnují tréninku a&nbsp;rodiče najdou halu i&nbsp;čas zápasu bez telefonování.</p>
+            <a class="btn" href="https://lionshandball.cz/" target="_blank" rel="noopener">Otevřít lionshandball.cz<span class="sr-only"> (nová karta)</span></a>
+          </div>
+          <img class="panel__still" src="assets/img/laptop/lions.webp" alt="LIONS Handball na počítači" width="1920" height="1200" loading="lazy" decoding="async">
+          <a class="panel__hit" href="https://lionshandball.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="panel panel--work" data-panel="camp" id="camp">
+          <div class="panel__text">
+            <h2>Handball Camp</h2>
+            <p class="panel__lead">Letní házenkářský kemp, na který se děti přihlašují z&nbsp;mobilu za pár minut.</p>
+            <p>Termín, cena a&nbsp;volná místa jsou vidět hned nahoře. Potvrzení mají rodiče obratem v&nbsp;<span class="nw">e-mailu</span>.</p>
+            <a class="btn" href="https://czechhandball.cz/" target="_blank" rel="noopener">Otevřít czechhandball.cz<span class="sr-only"> (nová karta)</span></a>
+          </div>
+          <img class="panel__still" src="assets/img/laptop/camp.webp" alt="Handball Camp na počítači" width="1920" height="1200" loading="lazy" decoding="async">
+          <a class="panel__hit" href="https://czechhandball.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="panel panel--work" data-panel="meandrie" id="meandrie">
+          <div class="panel__text">
+            <h2>Meandrie</h2>
+            <p class="panel__lead">Klidný web pro citlivé téma.</p>
+            <p>Krajina, velké písmo a&nbsp;jen to podstatné. Telefon k&nbsp;objednání je po ruce na každé obrazovce.</p>
+            <a class="btn" href="https://meandrie.cz/" target="_blank" rel="noopener">Otevřít meandrie.cz<span class="sr-only"> (nová karta)</span></a>
+          </div>
+          <img class="panel__still" src="assets/img/laptop/meandrie.webp" alt="Meandrie na počítači" width="1920" height="1200" loading="lazy" decoding="async">
+          <a class="panel__hit" href="https://meandrie.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="panel panel--work" data-panel="cluborg" id="cluborg">
+          <div class="panel__text">
+            <h2>ClubOrg</h2>
+            <p class="panel__lead">Kalendář, docházka, omluvenky, zprávy a&nbsp;platby v&nbsp;jedné aplikaci. Na&nbsp;webu i&nbsp;v&nbsp;mobilu.</p>
+            <p>Právě na ní pracujeme.</p>
+            <a class="btn" href="https://cluborg.cz/" target="_blank" rel="noopener">Otevřít cluborg.cz<span class="sr-only"> (nová karta)</span></a>
+          </div>
+          <img class="panel__still" src="assets/img/laptop/cluborg.webp" alt="ClubOrg na počítači" width="1920" height="1200" loading="lazy" decoding="async">
+          <a class="panel__hit" href="https://cluborg.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+        </article>
+
+        <nav class="rail" data-rail aria-label="Projekty">
+          <a href="#proball" data-go="1">proball.cz</a>
+          <a href="#turnaje" data-go="2">handballturnaje.cz</a>
+          <a href="#lions" data-go="3">LIONS Handball</a>
+          <a href="#camp" data-go="4">Handball Camp</a>
+          <a href="#meandrie" data-go="5">Meandrie</a>
+          <a href="#cluborg" data-go="6">ClubOrg</a>
         </nav>
-      </header>
-      <div class="stage__side">
-        <h1>Stavíme weby, <span class="nw">e-shopy</span> a&nbsp;aplikace.</h1>
-        <ul class="list" data-list aria-label="Naše projekty">
-          <li><a href="#proball" data-project="proball" data-tint="#fbe9b0" data-img="assets/img/list/proball.webp" class="is-on"><span class="name">proball.cz</span> <span class="kind"><span class="nw">E-shop</span> s&nbsp;míči</span></a></li>
-          <li><a href="#turnaje" data-project="turnaje" data-tint="#dde6f1" data-img="assets/img/list/turnaje.webp"><span class="name">handballturnaje.cz</span> <span class="kind">Portál turnajů</span></a></li>
-          <li><a href="#lions" data-project="lions" data-tint="#f6dcdf" data-img="assets/img/list/lions.webp"><span class="name">LIONS Handball</span> <span class="kind">Klubový web</span></a></li>
-          <li><a href="#camp" data-project="camp" data-tint="#e6daee" data-img="assets/img/list/camp.webp"><span class="name">Handball Camp</span> <span class="kind">Web kempu s&nbsp;přihláškami</span></a></li>
-          <li><a href="#meandrie" data-project="meandrie" data-tint="#e0ead2" data-img="assets/img/list/meandrie.webp"><span class="name">Meandrie</span> <span class="kind">Web psychiatrické ambulance</span></a></li>
-          <li><a href="#cluborg" data-project="cluborg" data-tint="#d9e5ff" data-img="assets/img/list/cluborg.webp"><span class="name">ClubOrg</span> <span class="kind">Aplikace pro sportovní kluby</span></a></li>
-        </ul>
       </div>
-      <a class="stage__sheet" href="#proball" data-sheet aria-label="Otevřít projekt proball.cz"><img src="assets/img/list/proball.webp" alt="" width="1440" height="810"></a>
-      <canvas class="stage__canvas" data-canvas aria-hidden="true"></canvas>
-    </section>
+    </div>
 
     <section class="services" id="sluzby" aria-labelledby="sluzby-h">
       <h2 id="sluzby-h">Od první skici po spuštění. A&nbsp;pak se o&nbsp;to dál staráme.</h2>
       <ul>
-        <li><h3>Weby</h3><p>Pro firmy, kluby i&nbsp;ordinace. Rychlé, přehledné na mobilu a&nbsp;se správou, kterou zvládnete sami. <a href="#meandrie">Třeba Meandrie</a></p></li>
-        <li><h3><span class="nw">E-shopy</span></h3><p>Katalog, doprava, platby i&nbsp;vzhled. Jeden sami provozujeme, takže víme, kde zákazníci váhají. <a href="#proball">Třeba proball.cz</a></p></li>
-        <li><h3>Aplikace</h3><p>Pro web, iPhone i&nbsp;Android nad jedněmi daty. <a href="#cluborg">Třeba ClubOrg</a></p></li>
-        <li><h3>Portály a&nbsp;přihlášky</h3><p>Uživatelské účty, databáze akcí, registrace a&nbsp;<span class="nw">e-maily</span>, které odcházejí samy. <a href="#turnaje">Třeba handballturnaje.cz</a></p></li>
+        <li><h3>Weby</h3><p>Pro firmy, kluby i&nbsp;ordinace. Rychlé, přehledné na mobilu a&nbsp;se správou, kterou zvládnete sami.</p></li>
+        <li><h3><span class="nw">E-shopy</span></h3><p>Katalog, doprava, platby i&nbsp;vzhled. Jeden sami provozujeme, takže víme, kde zákazníci váhají.</p></li>
+        <li><h3>Aplikace</h3><p>Pro web, iPhone i&nbsp;Android nad jedněmi daty. Od první skici po verzi v&nbsp;telefonu.</p></li>
+        <li><h3>Portály a&nbsp;přihlášky</h3><p>Uživatelské účty, databáze akcí, registrace a&nbsp;<span class="nw">e-maily</span>, které odcházejí samy.</p></li>
       </ul>
     </section>
 
@@ -71,6 +139,7 @@
       <div class="contact__intro">
         <h2 id="kontakt-h">Co postavíme vám?</h2>
         <p>Napište pár vět o&nbsp;tom, co chystáte. Ozveme se a&nbsp;domluvíme další krok.</p>
+        <img class="contact__mark" src="assets/img/logo-chrom.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async">
       </div>
       <form class="form" action="kontakt.php" method="post" novalidate data-contact>
         <div class="field">
@@ -110,113 +179,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer__mark" data-foot><svg class="" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-foot"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-foot)"/></svg></div>
     <!-- DOPLNIT: IČO, sídlo a zápis v obchodním rejstříku (povinné údaje na webu s.r.o.) a kontaktní e-mail -->
-    <p>Utopia Realization s.r.o.<br>© <span data-year>2026</span></p>
-    <a href="#top">Zpátky nahoru</a>
+    <p>Utopia Realization s.r.o. © <span data-year>2026</span></p>
+    <a href="#top" data-go="0">Zpátky nahoru</a>
   </footer>
-
-  <dialog class="case" id="proball" aria-labelledby="proball-h" style="--tint:#fbe9b0">
-    <div class="case__bar"><a class="case__brand" href="#" data-close aria-label="Utopia Realization, zpět na projekty"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-proball"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-proball)"/></svg></a><button type="button" data-close>Zavřít</button></div>
-    <div class="case__body">
-      <div class="case__text">
-        <h2 id="proball-h">proball.cz</h2>
-        <p class="case__lead">Míče pro kluby, školy i&nbsp;partu na hřišti. Fotbal, házená, basketbal, volejbal.</p>
-        <p>Obchod provozujeme sami. Známe tak celou cestu od prvního kliknutí po zabalenou krabici a&nbsp;stejně pak stavíme <span class="nw">e-shopy</span> ostatním.</p>
-        <a class="btn" href="https://www.proball.cz/" target="_blank" rel="noopener">Otevřít proball.cz<span class="sr-only"> (nová karta)</span></a>
-      </div>
-      <img class="case__screen" src="assets/img/list/proball.webp" alt="proball.cz na počítači" width="1440" height="810" loading="lazy" decoding="async">
-      <div class="case__more">
-        <div class="phone phone--scroll" tabindex="0" role="group" aria-label="proball.cz v telefonu, obsah jde posouvat"><img src="assets/img/work/proball-mobile-full.webp" alt="proball.cz v telefonu" width="780" height="4800" loading="lazy" decoding="async"></div>
-        
-      </div>
-      <a class="case__next" href="#turnaje">Další projekt: <strong>handballturnaje.cz</strong></a>
-    </div>
-  </dialog>
-  <dialog class="case" id="turnaje" aria-labelledby="turnaje-h" style="--tint:#dde6f1">
-    <div class="case__bar"><a class="case__brand" href="#" data-close aria-label="Utopia Realization, zpět na projekty"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-turnaje"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-turnaje)"/></svg></a><button type="button" data-close>Zavřít</button></div>
-    <div class="case__body">
-      <div class="case__text">
-        <h2 id="turnaje-h">handballturnaje.cz</h2>
-        <p class="case__lead">Všechny házenkářské turnaje na jednom místě.</p>
-        <p>Trenér si vyfiltruje kraj a&nbsp;kategorii a&nbsp;jedním klikem napíše pořadateli. Ten přidá akci sám. Přehled novinek chodí každé pondělí <span class="nw">e-mailem</span>.</p>
-        <a class="btn" href="https://handballturnaje.cz/" target="_blank" rel="noopener">Otevřít handballturnaje.cz<span class="sr-only"> (nová karta)</span></a>
-      </div>
-      <img class="case__screen" src="assets/img/list/turnaje.webp" alt="handballturnaje.cz na počítači" width="1440" height="810" loading="lazy" decoding="async">
-      <div class="case__more">
-        <div class="phone phone--scroll" tabindex="0" role="group" aria-label="handballturnaje.cz v telefonu, obsah jde posouvat"><img src="assets/img/work/turnaje-mobile-full.webp" alt="handballturnaje.cz v telefonu" width="780" height="4800" loading="lazy" decoding="async"></div>
-        <video class="clip clip--tall" controls playsinline preload="none" poster="assets/video/turnaje-poster.webp" src="assets/video/turnaje.mp4" width="720" height="1280" aria-label="Video ke spuštění portálu"></video>
-      </div>
-      <a class="case__next" href="#lions">Další projekt: <strong>LIONS Handball</strong></a>
-    </div>
-  </dialog>
-  <dialog class="case" id="lions" aria-labelledby="lions-h" style="--tint:#f6dcdf">
-    <div class="case__bar"><a class="case__brand" href="#" data-close aria-label="Utopia Realization, zpět na projekty"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-lions"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-lions)"/></svg></a><button type="button" data-close>Zavřít</button></div>
-    <div class="case__body">
-      <div class="case__text">
-        <h2 id="lions-h">LIONS Handball</h2>
-        <p class="case__lead">Web házenkářského klubu z&nbsp;Hostivice, který se aktualizuje sám.</p>
-        <p>Zápasy, výsledky i&nbsp;živé skóre se načítají automaticky. Trenéři se věnují tréninku a&nbsp;rodiče najdou halu i&nbsp;čas zápasu bez telefonování.</p>
-        <a class="btn" href="https://lionshandball.cz/" target="_blank" rel="noopener">Otevřít lionshandball.cz<span class="sr-only"> (nová karta)</span></a>
-      </div>
-      <img class="case__screen" src="assets/img/list/lions.webp" alt="LIONS Handball na počítači" width="1440" height="810" loading="lazy" decoding="async">
-      <div class="case__more">
-        <div class="phone phone--scroll" tabindex="0" role="group" aria-label="LIONS Handball v telefonu, obsah jde posouvat"><img src="assets/img/work/lions-mobile-full.webp" alt="LIONS Handball v telefonu" width="780" height="4800" loading="lazy" decoding="async"></div>
-        <video class="clip" controls playsinline preload="none" poster="assets/video/lions-poster.webp" src="assets/video/lions.mp4" width="1280" height="720" aria-label="Video ke spuštění webu"></video>
-      </div>
-      <a class="case__next" href="#camp">Další projekt: <strong>Handball Camp</strong></a>
-    </div>
-  </dialog>
-  <dialog class="case" id="camp" aria-labelledby="camp-h" style="--tint:#e6daee">
-    <div class="case__bar"><a class="case__brand" href="#" data-close aria-label="Utopia Realization, zpět na projekty"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-camp"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-camp)"/></svg></a><button type="button" data-close>Zavřít</button></div>
-    <div class="case__body">
-      <div class="case__text">
-        <h2 id="camp-h">Handball Camp</h2>
-        <p class="case__lead">Letní házenkářský kemp, na který se děti přihlašují z&nbsp;mobilu za pár minut.</p>
-        <p>Termín, cena a&nbsp;volná místa jsou vidět hned nahoře. Potvrzení mají rodiče obratem v&nbsp;<span class="nw">e-mailu</span>.</p>
-        <a class="btn" href="https://czechhandball.cz/" target="_blank" rel="noopener">Otevřít czechhandball.cz<span class="sr-only"> (nová karta)</span></a>
-      </div>
-      <img class="case__screen" src="assets/img/list/camp.webp" alt="Handball Camp na počítači" width="1440" height="810" loading="lazy" decoding="async">
-      <div class="case__more">
-        <div class="phone phone--scroll" tabindex="0" role="group" aria-label="Handball Camp v telefonu, obsah jde posouvat"><img src="assets/img/work/camp-mobile-full.webp" alt="Handball Camp v telefonu" width="780" height="4800" loading="lazy" decoding="async"></div>
-        <div class="phone"><img src="assets/img/sluzby/camp-prihlaska.webp" alt="Přihláška na kemp" width="600" height="1299" loading="lazy" decoding="async"></div>
-      </div>
-      <a class="case__next" href="#meandrie">Další projekt: <strong>Meandrie</strong></a>
-    </div>
-  </dialog>
-  <dialog class="case" id="meandrie" aria-labelledby="meandrie-h" style="--tint:#e0ead2">
-    <div class="case__bar"><a class="case__brand" href="#" data-close aria-label="Utopia Realization, zpět na projekty"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-meandrie"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-meandrie)"/></svg></a><button type="button" data-close>Zavřít</button></div>
-    <div class="case__body">
-      <div class="case__text">
-        <h2 id="meandrie-h">Meandrie</h2>
-        <p class="case__lead">Klidný web pro citlivé téma.</p>
-        <p>Krajina, velké písmo a&nbsp;jen to podstatné. Telefon k&nbsp;objednání je po ruce na každé obrazovce.</p>
-        <a class="btn" href="https://meandrie.cz/" target="_blank" rel="noopener">Otevřít meandrie.cz<span class="sr-only"> (nová karta)</span></a>
-      </div>
-      <img class="case__screen" src="assets/img/list/meandrie.webp" alt="Meandrie na počítači" width="1440" height="810" loading="lazy" decoding="async">
-      <div class="case__more">
-        <div class="phone"><img src="assets/img/work/meandrie-mobile.webp" alt="Meandrie v telefonu" width="780" height="1688" loading="lazy" decoding="async"></div>
-        
-      </div>
-      <a class="case__next" href="#cluborg">Další projekt: <strong>ClubOrg</strong></a>
-    </div>
-  </dialog>
-  <dialog class="case" id="cluborg" aria-labelledby="cluborg-h" style="--tint:#d9e5ff">
-    <div class="case__bar"><a class="case__brand" href="#" data-close aria-label="Utopia Realization, zpět na projekty"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><mask id="m-cluborg"><rect width="100" height="100" fill="#fff"/><path data-mark-u d="M34 21V35a15 15 0 0 0 30 0V21" fill="none" stroke="#000" stroke-width="12.5" stroke-linecap="round"/></mask><path data-mark-r d="M28 0H66C87 0 98 12 98 31C98 46 91 56 79 61L98 89C102 95 99 100 92 100H73C68 100 65 98 62 94L48 73H37V90C37 97 34 100 27 100H10C3 100 0 97 0 90V28C0 10 10 0 28 0Z" fill="currentColor" mask="url(#m-cluborg)"/></svg></a><button type="button" data-close>Zavřít</button></div>
-    <div class="case__body">
-      <div class="case__text">
-        <h2 id="cluborg-h">ClubOrg</h2>
-        <p class="case__lead">Kalendář, docházka, omluvenky, zprávy a&nbsp;platby v&nbsp;jedné aplikaci. Na webu i&nbsp;v&nbsp;mobilu.</p>
-        <p>Právě na ní pracujeme.</p>
-        <a class="btn" href="https://cluborg.cz/" target="_blank" rel="noopener">Otevřít cluborg.cz<span class="sr-only"> (nová karta)</span></a>
-      </div>
-      <img class="case__screen" src="assets/img/list/cluborg.webp" alt="ClubOrg na počítači" width="1440" height="810" loading="lazy" decoding="async">
-      <div class="case__more">
-        <div class="phone"><img src="assets/img/cluborg/mobile-home.webp" alt="ClubOrg v telefonu" width="780" height="1688" loading="lazy" decoding="async"></div>
-        <div class="phone"><img src="assets/img/cluborg/mobile-calendar.webp" alt="Kalendář tréninků a zápasů" width="780" height="1688" loading="lazy" decoding="async"></div><div class="phone"><img src="assets/img/cluborg/mobile-attendance.webp" alt="Docházka týmu" width="780" height="1688" loading="lazy" decoding="async"></div><div class="phone"><img src="assets/img/cluborg/mobile-payments.webp" alt="Platba přes QR kód" width="780" height="1688" loading="lazy" decoding="async"></div>
-      </div>
-      <a class="case__next" href="#proball">Další projekt: <strong>proball.cz</strong></a>
-    </div>
-  </dialog>
 </body>
 </html>

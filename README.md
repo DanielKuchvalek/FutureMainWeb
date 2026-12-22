@@ -3,19 +3,20 @@
 Jednostránkový web firmy Utopia Realization s.r.o. (weby, e-shopy a aplikace). Ukazuje proball.cz, handballturnaje.cz, LIONS Handball, Handball Camp, Meandrie a ClubOrg.
 
 ## Co web umí
-- **Všechny projekty na první obrazovce** – seznam a jeden list, který se při změně prohne a odletí (vlastní WebGL, bez knihoven)
-- **Detail projektu** – otevírá se přes stránku, má vlastní adresu (`#proball`, `#cluborg`…), telefon v detailu jde rolovat
-- **Logo** – při příchodu se dlaždice s U promění v R a odletí do hlavičky
-- **Přístupnost** – při `prefers-reduced-motion` bez animací, vše jde ovládat klávesnicí
+- **3D scéna v reálném čase** – logo z leštěného kovu přistane na víku notebooku, rozsvítí se studio a notebook se otevře s prvním projektem; mezi projekty se zavře, otočí a otevře s dalším
+- **Projekty na jeden klik** – lišta dole je vidět hned od začátku, každý projekt má vlastní adresu (`#proball`, `#cluborg`…); jde i rolovat
+- **Bez 3D to funguje taky** – při `prefers-reduced-motion` nebo bez WebGL jsou projekty pod sebou jako obyčejná stránka
 - **Kontaktní formulář v PHP** – validace, limit z jedné IP, ukládání do `storage/`, volitelně e-mail
 
 ## Struktura
 - `index.html`, `assets/css/main.css`
-- `assets/js/stage.js` – první obrazovka a list ve WebGL
-- `assets/js/cases.js` – detaily projektů
-- `assets/js/logo.js`, `mark.js` – logo a jeho proměna (soubor s logem: `assets/img/logo.svg`)
+- `assets/js/show.js` – rolování, lišta projektů a texty
+- `assets/js/scene.js` – 3D scéna, kompozice a přechody
+- `assets/js/models.js` – světla, notebook a telefon (vymodelované v kódu)
+- `assets/js/logo-shape.js` – předpočítaný 3D tvar loga (ploché logo: `assets/img/logo.svg`)
 - `assets/js/ui.js` – formulář
-- `assets/img/list/` – náhledy projektů 1440×810
+- `assets/js/vendor/three.js` – zmenšený balík knihovny three.js (licence MIT)
+- `assets/img/laptop/` (1920×1200) a `assets/img/phone/` (šířka 780) – co běží na obrazovkách; nový projekt = dva obrázky a jeden `<article data-panel>` v `index.html`
 
 Bez sestavování. Lokálně: `php -S localhost:8000`
 

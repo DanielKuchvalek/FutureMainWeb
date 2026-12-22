@@ -1,49 +1,6 @@
-// Hlavička, mobilní menu a kontaktní formulář.
+// Kontaktní formulář a rok v patičce.
 
 export function initUI() {
-  const root = document.documentElement;
-
-  // ---------- hlavička ----------
-  // Při rolování dolů uhne, při rolování nahoru se vrátí s podkladem.
-  const header = document.querySelector('[data-header]');
-  let lastY = scrollY;
-  const onScroll = () => {
-    const y = scrollY;
-    const top = y < 40;
-    header.classList.toggle('is-solid', !top && (y < lastY || header.classList.contains('is-solid')));
-    if (Math.abs(y - lastY) > 4 || top) {
-      header.classList.toggle('is-hidden', !top && y > lastY);
-      lastY = y;
-    }
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // ---------- mobilní menu ----------
-  const toggle = document.querySelector('[data-menu-toggle]');
-  const nav = document.querySelector('[data-nav]');
-  const setMenu = (open) => {
-    root.classList.toggle('nav-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-    toggle.textContent = open ? 'Zavřít' : 'Menu';
-    root.dispatchEvent(new CustomEvent('menu', { detail: open }));
-    if (open) nav.querySelector('a')?.focus();
-  };
-  toggle.addEventListener('click', () => setMenu(!root.classList.contains('nav-open')));
-  nav.addEventListener('click', (e) => {
-    if (e.target.closest('a') && root.classList.contains('nav-open')) setMenu(false);
-  });
-  addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && root.classList.contains('nav-open')) {
-      setMenu(false);
-      toggle.focus();
-    }
-  });
-  matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
-    if (e.matches) setMenu(false);
-  });
-
   // ---------- kontaktní formulář ----------
   const form = document.querySelector('[data-contact]');
   if (form) initContact(form);

@@ -1,6 +1,6 @@
 // Značka: zaoblená dlaždice s vyříznutým U (m = 0) se dvěma zářezy změní v R (m = 1).
 // Obě siluety mají stejné příkazy, takže mezi nimi jde plynule přecházet.
-import { lerp } from './scroll.js';
+const lerp = (a, b, t) => a + (b - a) * t;
 
 const CMD = ['M', 'L', 'C', 'C', 'L', 'C', 'L', 'C', 'L', 'L', 'L', 'C', 'L', 'C', 'L', 'C'];
 const TILE = [
@@ -31,3 +31,11 @@ export function uPath(m) {
 }
 
 export const uWidth = (m) => lerp(14, 12.5, m);
+
+// Nastaví tvar konkrétnímu logu na stránce.
+export function shape(svg, m) {
+  svg.querySelector('[data-mark-r]').setAttribute('d', bodyPath(m));
+  const u = svg.querySelector('[data-mark-u]');
+  u.setAttribute('d', uPath(m));
+  u.setAttribute('stroke-width', uWidth(m));
+}

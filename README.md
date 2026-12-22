@@ -5,9 +5,9 @@ Jednostránkový web firmy Utopia Realization s.r.o. (weby, e-shopy a aplikace).
 ## Co web umí
 - **3D scéna v reálném čase** – logo z leštěného chromu přistane na víku notebooku, ten se otevře s prvním projektem. Projekty se střídají samy (jde zastavit), nebo klikem v liště, šipkami a přejetím prstu
 - **Rolování nedrží** – úvod je jen o půl obrazovky delší, pak stránka normálně pokračuje
-- **Práce** – co je v projektech postavené, na snímcích ze stejného 3D studia
-- **Kontakt** – formulář jako věta, chromové logo ve 3D reaguje na myš a po odeslání se roztočí
-- **Patička** – název firmy z variabilního písma se pod kurzorem roztahuje
+- **Projekty zblízka** – každý má vlastní fotorealistickou scénu (míče, stupně vítězů, branka, stan, oblázky, hřiště); na displejích telefonů se obsah opravdu posouvá
+- **Kontakt** – výběr služby na dlaždicích, čtyři kroky spolupráce, obyčejný čitelný formulář
+- **Patička** – chromové logo ve 3D reaguje na myš (po odeslání zprávy se roztočí) a název firmy se pod kurzorem roztahuje
 - **Bez 3D to funguje taky** – při `prefers-reduced-motion` nebo bez WebGL jsou projekty pod sebou jako obyčejná stránka
 - **Formulář v PHP** – validace, limit z jedné IP, ukládání do `storage/`, volitelně e-mail
 
@@ -21,7 +21,7 @@ Jediná barva navíc je oranžová `#ff4a0a` (`--accent` v CSS a `ACCENT` v `mod
 - `assets/js/logo-shape.js` – předpočítaný 3D tvar loga (ploché logo: `assets/img/logo.svg`)
 - `assets/js/ui.js` – hlavička, formulář a nápis v patičce
 - `assets/js/vendor/three.js` – zmenšený balík knihovny three.js (licence MIT)
-- `assets/img/show/` – hotové snímky do sekce Práce
+- `assets/img/sceny/` – vyrenderované scény projektů a služeb (WebP s průhledným pozadím a stínem). Polohu živého displeje určují čtyři rohy v `data-live` v `index.html`
 - `assets/img/laptop/` (1920×1200) a `assets/img/phone/` (šířka 780) – co běží na obrazovkách; nový projekt = dva obrázky a jeden `<article data-panel>` v `index.html`
 
 Bez sestavování. Lokálně: `php -S localhost:8000`

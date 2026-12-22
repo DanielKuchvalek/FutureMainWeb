@@ -14,19 +14,19 @@ export function studio(renderer, kind) {
     m.lookAt(0, 0, 0);
     scene.add(m);
   };
-  const room = { day: 0.55, night: 0.035, accent: 0.75 }[kind];
-  scene.add(new T.Mesh(new T.SphereGeometry(30, 32, 16), new T.MeshBasicMaterial({ color: tint(kind === 'accent' ? ACCENT : '#fff', room), side: T.BackSide })));
+  const room = { day: 0.55, night: 0.035, finale: 0.42 }[kind];
+  scene.add(new T.Mesh(new T.SphereGeometry(30, 32, 16), new T.MeshBasicMaterial({ color: tint('#fff', room), side: T.BackSide })));
   add(16, 9, 0, 14, 3, 5);                 // strop
   add(4, 16, -14, 2, 5, 4);                // levý panel
   add(2.2, 16, 15, 3, 2, 6);               // pravý pruh
-  if (kind !== 'accent') add(12, 3, 2, 5, 15, 1.6); // čelní světlo
+  add(12, 3, 2, 5, 15, 1.6);               // čelní světlo
   if (kind === 'day') add(30, 8, 0, -15, 0, 0.14);  // podlaha
   if (kind !== 'night') {                  // tmavé plochy dávají kovu hloubku
     add(6, 14, -7, 0, -14, 0.02);
     add(5, 18, 9, 0, 13, 0.015);
     add(5, 18, -9, -2, 13, 0.02);
   }
-  if (kind === 'accent') add(24, 6, 0, -14, 6, 0);
+  if (kind === 'finale') { add(24, 6, 0, -14, 6, 0.01); add(9, 5, -8, -9, 11, 1.1, ACCENT); add(16, 12, 9, 13, -13, 1.5); add(16, 10, -13, 11, -12, 0.95); add(26, 9, 0, -9, -16, 0.1); }
   if (kind === 'night') {
     add(0.5, 14, -6, 3, 12, 7);            // tenké lišty kreslí ve tmě obrys
     add(0.35, 14, -4.4, 3, 12.6, 3);

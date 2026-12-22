@@ -15,7 +15,7 @@ const RATE_WINDOW = 600;       // …za tolik sekund
 const MIN_FILL_SECONDS = 3;    // rychlejší odeslání je skoro jistě robot
 
 const STORAGE_DIR = __DIR__ . '/storage';
-const SERVICES = ['Web', 'E-shop', 'Aplikace', 'Něco jiného'];
+const SERVICES = ['Web', 'E-shop', 'Aplikace', 'Portál', 'Něco jiného'];
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');

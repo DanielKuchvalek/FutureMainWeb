@@ -19,7 +19,7 @@ export async function createScene(canvas, projects) {
   const day = studio(renderer, 'day');
   const night = studio(renderer, 'night');
 
-  let accent = null; // světlo pro kontakt, spočítá se až je potřeba
+  let accent = null; // světlo pro patičku, spočítá se až je potřeba
 
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(FOV, 1, 0.1, 80);
@@ -189,7 +189,7 @@ export async function createScene(canvas, projects) {
   const setFinale = (on) => {
     if (on === finale) return;
     finale = on;
-    if (on) accent ||= studio(renderer, 'accent');
+    if (on) accent ||= studio(renderer, 'finale');
     chrome.envMap = on ? accent : night;
     resize();
   };

@@ -135,22 +135,52 @@ export async function initShow() {
   read();
 }
 
-// Lehký posun velkých snímků při rolování.
+// Scény projektů: jemné přiblížení při rolování a živý obsah na displejích telefonů.
 function initDrift() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const live = new Set();
-  const images = document.querySelectorAll('[data-drift]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shots = [...document.querySelectorAll('[data-shot]')].map((el) => ({ el, box: el.firstElementChild, live: el.querySelector('[data-live]'), on: false }));
+
+  // displej: obdélník ve velikosti telefonu na snímku se perspektivně napne přesně do čtyř rohů na snímku
+  const fit = (s) => {
+    if (!s.live || still) return;
+    const img = s.live.firstElementChild;
+    const photo = s.box.firstElementChild, w = s.box.offsetWidth, h = s.box.offsetHeight;
+    if (!w || !img.naturalWidth || !photo.complete || !photo.naturalWidth) return;
+    const q = JSON.parse(s.live.dataset.live).map(([x, y]) => [x * w, y * h]);
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+    const W = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.08), H = Math.round(W * 2.199);
+    const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+    const den = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / den, k = (dx1 * sy - sx * dy1) / den;
+    const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, d = y1 - y0 + g * y1, e = y3 - y0 + k * y3;
+    s.live.style.cssText = `width:${W}px;height:${H}px;border-radius:${(W * 0.146).toFixed(1)}px`;
+    s.live.style.transform = `matrix3d(${[a / W, d / W, 0, g / W, b / H, e / H, 0, k / H, 0, 0, 1, 0, x0, y0, 0, 1].join(',')})`;
+    s.live.style.setProperty('--end', `${-(img.naturalHeight / img.naturalWidth * W - H).toFixed(0)}px`);
+    s.live.hidden = false;
+  };
   const move = () => {
-    for (const el of live) {
-      const r = el.parentNode.getBoundingClientRect();
-      const t = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      el.style.transform = `translate3d(0, ${(Math.max(-1, Math.min(1, t)) * 46).toFixed(1)}px, 0)`;
+    if (still) return;
+    for (const s of shots) {
+      if (!s.on) continue;
+      const r = s.el.getBoundingClientRect();
+      const t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+      s.box.style.transform = `translate3d(0, ${(t * 34).toFixed(1)}px, 0) scale(${(1 - Math.max(0, t) * 0.09).toFixed(4)})`;
     }
   };
   const io = new IntersectionObserver((list) => {
-    for (const e of list) live[e.isIntersecting ? 'add' : 'delete'](e.target);
+    for (const e of list) {
+      const s = shots.find((x) => x.el === e.target);
+      s.on = e.isIntersecting;
+      s.live?.classList.toggle('is-live', s.on);
+      if (s.on && s.live) s.live.firstElementChild.loading = 'eager';
+      if (s.on) fit(s);
+    }
     move();
-  }, { rootMargin: '20% 0px' });
-  images.forEach((el) => io.observe(el));
+  }, { rootMargin: '40% 0px' });
+  const ro = new ResizeObserver((list) => { for (const e of list) fit(shots.find((x) => x.el === e.target)); });
+  for (const s of shots) {
+    io.observe(s.el);
+    ro.observe(s.el);
+    if (s.live) { const img = s.live.firstElementChild; for (const el of [img, s.box.firstElementChild]) el.addEventListener('load', () => fit(s)); }
+  }
   addEventListener('scroll', move, { passive: true });
 }

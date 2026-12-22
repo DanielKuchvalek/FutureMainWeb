@@ -10,7 +10,6 @@ export function initUI() {
   if (year) year.textContent = String(new Date().getFullYear());
 
   initHeader();
-  initWordmark();
 }
 
 // Hlavička: na úvodní scéně průhledná, dál se schová při cestě dolů a vrátí při cestě nahoru.
@@ -34,56 +33,6 @@ function initHeader() {
   };
   addEventListener('scroll', read, { passive: true });
   read();
-}
-
-// Nápis v patičce: písmena se pod kurzorem roztahují a okolní jim uhnou.
-function initWordmark() {
-  const box = document.querySelector('[data-wordmark]');
-  if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const BASE = 104;
-  const rows = [...box.children].map((row) => {
-    const letters = [...row.textContent].map((ch) => Object.assign(document.createElement('b'), { textContent: ch }));
-    row.replaceChildren(...letters);
-    return letters.map((el) => ({ el, w: BASE }));
-  });
-  const all = rows.flat();
-  let raf = 0, point = null, wave = -1;
-
-  const tick = () => {
-    raf = 0;
-    const wide = rows[0][0].el.offsetTop === rows[1][0].el.offsetTop;
-    const groups = wide ? [all] : rows;
-    const W = box.clientWidth;
-    let busy = false;
-    if (wave >= 0) { wave += 0.013; if (wave > 1.3) wave = -1; }
-    for (const g of groups) {
-      const boxes = g.map(({ el }) => el.getBoundingClientRect());
-      const raw = g.map((l, i) => {
-        const x = boxes[i].left + boxes[i].width / 2, y = boxes[i].top + boxes[i].height / 2;
-        let near = 0;
-        if (point) near = Math.exp(-(((x - point.x) / (W * 0.11)) ** 2 + ((y - point.y) / (boxes[i].height * 1.1)) ** 2));
-        if (wave >= 0) near = Math.max(near, Math.exp(-((((x / W) - (wave - 0.15)) / 0.12) ** 2)));
-        return BASE + near * 46;
-      });
-      // celková šířka řádku zůstává stejná
-      const adv = boxes.map((b, i) => b.width / g[i].w);
-      const total = adv.reduce((a, b) => a + b, 0) * BASE;
-      const k = total / raw.reduce((a, r, i) => a + adv[i] * r, 0);
-      g.forEach((l, i) => {
-        const goal = Math.max(52, Math.min(150, raw[i] * k ** 1.6));
-        l.w += (goal - l.w) * 0.14;
-        if (Math.abs(goal - l.w) > 0.2) busy = true;
-        l.el.style.fontStretch = `${l.w.toFixed(1)}%`;
-      });
-    }
-    if (busy || wave >= 0) raf = requestAnimationFrame(tick);
-  };
-  const wake = () => { raf ||= requestAnimationFrame(tick); };
-  if (matchMedia('(pointer: fine)').matches) {
-    box.addEventListener('pointermove', (e) => { point = { x: e.clientX, y: e.clientY }; wake(); });
-    box.addEventListener('pointerleave', () => { point = null; wake(); });
-  }
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { wave = 0; wake(); } }, { threshold: 0.6 }).observe(box);
 }
 
 function initContact(form) {
@@ -150,7 +99,6 @@ function initContact(form) {
       form.classList.add('is-sent');
       status.classList.add('is-ok');
       status.textContent = `Děkujeme, zpráva je u nás. Ozveme se vám na ${email}.`;
-      document.dispatchEvent(new CustomEvent('zprava-odeslana'));
     } catch (err) {
       status.classList.add('is-error');
       status.textContent = err.message || 'Zprávu se nepodařilo odeslat. Zkuste to prosím za chvíli znovu.';

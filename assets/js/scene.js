@@ -19,7 +19,6 @@ export async function createScene(canvas, projects) {
   const day = studio(renderer, 'day');
   const night = studio(renderer, 'night');
 
-  let accent = null; // světlo pro patičku, spočítá se až je potřeba
 
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(FOV, 1, 0.1, 80);
@@ -90,7 +89,7 @@ export async function createScene(canvas, projects) {
     tall = camera.aspect < 0.95;
     L = tall
       ? { ls: Math.min(W * 0.236, H * 0.17), lx: -W * 0.015, ly: H * 0.075, ps: Math.min(W * 0.3, H * 0.18), px: W * 0.285, py: H * 0.055, pz: 1.4, ms: Math.min(W * 0.36, H * 0.2), mx: 0, my: H * 0.13 }
-      : { ls: Math.min(W * 0.16, H * 0.262), lx: W * 0.115, ly: -H * 0.2, ps: Math.min(W * 0.11, H * 0.177), px: W * 0.312, py: -H * 0.128, pz: 3, ms: Math.min(W * 0.2, H * 0.335), mx: W * 0.235, my: H * 0.055 };
+      : { ls: Math.min(W * 0.16, H * 0.238), lx: W * 0.115, ly: -H * 0.185, ps: Math.min(W * 0.11, H * 0.158), px: W * 0.312, py: -H * 0.1, pz: 3, ms: Math.min(W * 0.2, H * 0.335), mx: W * 0.235, my: H * 0.055 };
     if (!tall && h < 520) { L.ls *= 0.84; L.ps *= 0.9; L.ms *= 0.82; L.my = H * 0.01; L.px = W * 0.33; }
   };
 
@@ -171,29 +170,6 @@ export async function createScene(canvas, projects) {
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   const vA = new T.Vector3(), vB = new T.Vector3(), sB = new T.Vector3(), qB = new T.Quaternion(), qA = new T.Quaternion(), eA = new T.Euler();
 
-  // závěr stránky: jen logo v barevném světle
-  let finale = false, kick = 0, turnY = 0, prog = 0;
-  const frameFinale = (dt) => {
-    kick *= Math.exp(-dt * 1.1);
-    turnY += kick * dt;
-    if (kick < 0.4) turnY += (Math.round(turnY / TAU) * TAU - turnY) * (1 - Math.exp(-dt * 2.2));
-    const s = Math.min(W * 0.37, H * 0.36);
-    laptop.root.visible = phone.root.visible = false;
-    mark.visible = true;
-    mark.position.set(0, Math.sin(clock * 0.8) * 0.06, 0);
-    mark.rotation.set(0.1 + pointer.y * 0.3 + Math.sin(clock * 0.5) * 0.06, -0.38 + pointer.x * 0.6 + Math.sin(clock * 0.6) * 0.14 + (prog - 0.5) * -1.5 + turnY, -0.07);
-    mark.scale.setScalar(s);
-    chrome.envMapIntensity = 1;
-    renderer.render(scene, camera);
-  };
-  const setFinale = (on) => {
-    if (on === finale) return;
-    finale = on;
-    if (on) accent ||= studio(renderer, 'finale');
-    chrome.envMap = on ? accent : night;
-    resize();
-  };
-
   const frame = (dt) => {
     clock += dt;
     run();
@@ -201,7 +177,6 @@ export async function createScene(canvas, projects) {
     const k = 1 - Math.exp(-dt * 4);
     pointer.x += (pointer.tx - pointer.x) * k;
     pointer.y += (pointer.ty - pointer.y) * k;
-    if (finale) return frameFinale(dt);
     const sway = Math.sin(clock * 0.7), bob = Math.sin(clock * 0.9);
 
     for (const [m, v] of lit) m.envMapIntensity = v * mix(0.1, 1, P.light);
@@ -257,9 +232,7 @@ export async function createScene(canvas, projects) {
   need(0).then(() => projects.forEach((_, i) => need(i)));
 
   return {
-    go, frame, resize, setFinale,
-    spin: () => { kick = 13; },
-    progress: (v) => { prog = v; },
+    go, frame, resize,
     point: (x, y) => { pointer.tx = x; pointer.ty = y; },
   };
 }

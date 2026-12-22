@@ -5,9 +5,10 @@ Jednostránkový web firmy Utopia Realization s.r.o. (weby, e-shopy a aplikace).
 ## Co web umí
 - **3D scéna v reálném čase** – logo z leštěného chromu přistane na víku notebooku, ten se otevře s prvním projektem. Projekty se střídají samy (jde zastavit), nebo klikem v liště, šipkami a přejetím prstu
 - **Rolování nedrží** – úvod je jen o půl obrazovky delší, pak stránka normálně pokračuje
-- **Projekty zblízka** – každý má vlastní fotorealistickou scénu (míče, stupně vítězů, branka, stan, oblázky, hřiště); na displejích telefonů se obsah opravdu posouvá
+- **Projekty zblízka** – každý má panel přesně na výšku okna a další přes něj přijede; fotorealistická scéna podle tématu, na displejích telefonů se obsah opravdu posouvá. Na mobilu a na výšku jsou to karty pod sebou
 - **Kontakt** – výběr služby na dlaždicích, čtyři kroky spolupráce, obyčejný čitelný formulář
-- **Patička** – chromové logo ve 3D reaguje na myš (po odeslání zprávy se roztočí) a název firmy se pod kurzorem roztahuje
+- **Patička** – název firmy ze 3D písmen na oranžovém pódiu s rekvizitami z projektů; mobil má vlastní záběr (`finale-mobil.webp`)
+- **Velikosti** – vše se řídí proměnnou `--u` v `main.css`, která hlídá šířku i výšku okna
 - **Bez 3D to funguje taky** – při `prefers-reduced-motion` nebo bez WebGL jsou projekty pod sebou jako obyčejná stránka
 - **Formulář v PHP** – validace, limit z jedné IP, ukládání do `storage/`, volitelně e-mail
 

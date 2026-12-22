@@ -14,7 +14,6 @@ export async function initShow() {
   const tabs = [...rail.querySelectorAll('[data-go]')];
   const hold = show.querySelector('[data-hold]');
   const canvas = show.querySelector('canvas');
-  const finale = document.querySelector('[data-finale]');
   const theme = document.querySelector('meta[name="theme-color"]');
   const count = panels.length - 1;
 
@@ -50,11 +49,7 @@ export async function initShow() {
     theme.content = state === 0 ? '#08080a' : '#dfe1e4';
     scene.go(state, turn);
   };
-  const read = () => {
-    set(scrollY - show.offsetTop < range() * 0.3 ? 0 : project);
-    const r = finale.getBoundingClientRect();
-    scene.progress(Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height))));
-  };
+  const read = () => set(scrollY - show.offsetTop < range() * 0.3 ? 0 : project);
   addEventListener('scroll', read, { passive: true });
 
   // ---------- automatické střídání ----------
@@ -106,28 +101,21 @@ export async function initShow() {
   if (matchMedia('(pointer: fine)').matches) {
     addEventListener('pointermove', (e) => scene.point((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
   }
-  document.addEventListener('zprava-odeslana', () => scene.spin());
 
-  // ---------- jedno plátno, dvě místa: úvod a kontakt ----------
-  let pinned = true, ending = false, prev = 0, raf = 0;
+  // ---------- kreslí se jen to, co je vidět ----------
+  let pinned = true, prev = 0, raf = 0;
   const loop = (now) => {
     raf = 0;
-    if (!pinned && !ending) return;
+    if (!pinned) return;
     scene.frame(Math.min(0.05, Math.max(0, now - prev) / 1000 || 0.016));
     prev = now;
     raf = requestAnimationFrame(loop);
   };
   const place = () => {
-    const host = ending && !pinned ? finale : pin;
-    if (canvas.parentNode !== host) {
-      if (host === pin) pin.prepend(canvas); else host.append(canvas);
-      scene.setFinale(host === finale);
-    }
     root.classList.toggle('is-out', !pinned);
-    if ((pinned || ending) && !raf) { prev = performance.now(); raf = requestAnimationFrame(loop); }
+    if (pinned && !raf) { prev = performance.now(); raf = requestAnimationFrame(loop); }
   };
   new IntersectionObserver(([e]) => { pinned = e.isIntersecting; place(); }, { rootMargin: '10% 0px' }).observe(pin);
-  new IntersectionObserver(([e]) => { ending = e.isIntersecting; place(); }, { rootMargin: '10% 0px' }).observe(finale);
   new ResizeObserver(() => scene.resize()).observe(canvas);
   place();
 
@@ -138,7 +126,8 @@ export async function initShow() {
 // Scény projektů: jemné přiblížení při rolování a živý obsah na displejích telefonů.
 function initDrift() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const shots = [...document.querySelectorAll('[data-shot]')].map((el) => ({ el, box: el.firstElementChild, live: el.querySelector('[data-live]'), on: false }));
+  const shots = [...document.querySelectorAll('[data-shot]')].map((el) => ({ el, box: el.firstElementChild, live: el.querySelector('[data-live]'), next: el.closest('.scene').nextElementSibling, on: false }));
+  const rise = document.querySelector('[data-rise]');
 
   // displej: obdélník ve velikosti telefonu na snímku se perspektivně napne přesně do čtyř rohů na snímku
   const fit = (s) => {
@@ -159,11 +148,17 @@ function initDrift() {
   };
   const move = () => {
     if (still) return;
+    const f = rise.getBoundingClientRect();
+    if (f.top < innerHeight) rise.firstElementChild.style.transform = `translate3d(0, ${(Math.max(0, Math.min(1, (f.bottom - innerHeight) / f.height)) * 16).toFixed(2)}%, 0)`;
     for (const s of shots) {
       if (!s.on) continue;
+      // kolik panelu už zakryl následující projekt
+      const over = s.next && getComputedStyle(s.next).position === 'sticky' ? Math.max(0, Math.min(1, 1 - s.next.getBoundingClientRect().top / innerHeight)) : 0;
+      s.live?.classList.toggle('is-live', over < 0.95);
+      if (over === 1) continue;
       const r = s.el.getBoundingClientRect();
       const t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
-      s.box.style.transform = `translate3d(0, ${(t * 34).toFixed(1)}px, 0) scale(${(1 - Math.max(0, t) * 0.09).toFixed(4)})`;
+      s.box.style.transform = `translate3d(0, ${(t * 34 - over * 70).toFixed(1)}px, 0) scale(${(1 - Math.max(0, t) * 0.09 - over * 0.05).toFixed(4)})`;
     }
   };
   const io = new IntersectionObserver((list) => {
@@ -183,4 +178,14 @@ function initDrift() {
     if (s.live) { const img = s.live.firstElementChild; for (const el of [img, s.box.firstElementChild]) el.addEventListener('load', () => fit(s)); }
   }
   addEventListener('scroll', move, { passive: true });
+  move();
+
+  // klávesnice: odkaz v zakrytém panelu si svůj panel vytáhne zpátky nahoru
+  const work = document.querySelector('.work');
+  const scenes = [...work.querySelectorAll('.scene')];
+  work.addEventListener('focusin', (e) => {
+    const i = scenes.indexOf(e.target.closest('.scene'));
+    if (i < 0 || !e.target.matches(':focus-visible') || getComputedStyle(scenes[i]).position !== 'sticky') return;
+    scrollTo({ top: work.offsetTop + scenes[0].previousElementSibling.offsetHeight + i * scenes[i].offsetHeight });
+  });
 }
